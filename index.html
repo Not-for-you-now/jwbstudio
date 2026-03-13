@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWB Studio — Commercial Leadership & Transformation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Overpass:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f1923;
+      --navy: #1a2e44;
+      --steel: #2c4a6e;
+      --gold: #c8a96e;
+      --gold-light: #e8d5a8;
+      --fog: #f4f1eb;
+      --white: #fafaf8;
+      --grey: #8a8a82;
+      --border: rgba(200, 169, 110, 0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Overpass', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5vw;
+      background: rgba(250, 250, 248, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 12rem 5vw 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--fog) 0%, #e8e0d0 100%);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+
+    .hero-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 3rem;
+      max-width: 680px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--steel);
+    }
+
+    .hero-sub {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey);
+      font-weight: 400;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 8rem 5vw;
+    }
+
+    section:nth-child(even) {
+      background: var(--fog);
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* PHILOSOPHY */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-top: 1rem;
+    }
+
+    .philosophy-item {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+
+    .philosophy-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    .philosophy-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .philosophy-item p {
+      font-size: 0.9rem;
+      color: #4a4a42;
+      line-height: 1.8;
+    }
+
+    /* HOW WE WORK */
+    .work-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--steel);
+      font-style: italic;
+      max-width: 600px;
+      margin-bottom: 4rem;
+      line-height: 1.6;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+    }
+
+    .work-item {
+      padding: 3rem;
+      border: 1px solid var(--border);
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .work-item:hover {
+      background: rgba(200, 169, 110, 0.05);
+    }
+
+    .work-item + .work-item {
+      border-left: none;
+    }
+
+    .work-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .work-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .work-item p {
+      font-size: 0.88rem;
+      color: #4a4a42;
+      line-height: 1.85;
+    }
+
+    .work-tagline {
+      margin-top: 4rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--navy);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 3rem;
+    }
+
+    /* TEAM */
+    .team-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: start;
+    }
+
+    .team-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.4;
+      margin-bottom: 2rem;
+    }
+
+    .team-left p {
+      font-size: 0.9rem;
+      color: #4a4a42;
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+
+    .team-right {
+      border-left: 1px solid var(--border);
+      padding-left: 4rem;
+    }
+
+    .team-right h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+
+    .team-right .team-title {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .team-right p {
+      font-size: 0.9rem;
+      color: #4a4a42;
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+
+    .team-skin {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-left: 2px solid var(--gold);
+      background: rgba(200, 169, 110, 0.06);
+    }
+
+    .team-skin p {
+      font-size: 0.88rem;
+      color: var(--steel);
+      font-style: italic;
+      margin: 0;
+    }
+
+    /* CONTACT */
+    #contact {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    #contact .section-label {
+      color: var(--gold);
+    }
+
+    #contact .section-label::before {
+      background: var(--gold);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: center;
+    }
+
+    .contact-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-left p {
+      font-size: 0.9rem;
+      color: rgba(250,250,248,0.6);
+      line-height: 1.8;
+    }
+
+    .contact-right {
+      border-left: 1px solid rgba(200,169,110,0.3);
+      padding-left: 4rem;
+    }
+
+    .contact-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-company {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-detail-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      width: 20px;
+    }
+
+    .contact-detail a,
+    .contact-detail span {
+      font-size: 0.9rem;
+      color: rgba(250,250,248,0.8);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-detail a:hover { color: var(--gold); }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      padding: 2rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer span {
+      font-size: 0.75rem;
+      color: rgba(250,250,248,0.3);
+      letter-spacing: 0.08em;
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .fade-up:nth-child(2) { animation-delay: 0.15s; }
+    .fade-up:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .philosophy-grid,
+      .work-grid,
+      .team-layout,
+      .contact-layout { grid-template-columns: 1fr; }
+      .work-item + .work-item { border-left: 1px solid var(--border); border-top: none; }
+      .team-right,
+      .contact-right { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 3rem; }
+      .hero::before { width: 100%; clip-path: none; opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">JWB Studio</a>
+    <ul class="nav-links">
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#work">How we work</a></li>
+      <li><a href="#team">The team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-label fade-up">Commercial Leadership & Transformation</div>
+      <h1 class="fade-up">
+        Organizations that excel commercially have one thing in common: <em>sharpness.</em> In their strategy, in their structure, and in the people who execute it.
+      </h1>
+      <p class="hero-sub fade-up">JWB Studio</p>
+    </div>
+  </div>
+
+  <!-- PHILOSOPHY -->
+  <section id="philosophy">
+    <div class="section-inner">
+      <div class="section-label">Philosophy</div>
+      <div class="philosophy-grid">
+        <div class="philosophy-item">
+          <div class="philosophy-number">01</div>
+          <h3>Strategy is a choice, not a document</h3>
+          <p>Most organizations don't lack ambition. They lack clarity. Real strategy is not about analyzing every option. It is about making deliberate choices on where to play and how to win. And then holding on to those choices when the pressure to do everything at once inevitably builds. Sharpness in strategy means saying no as often as yes. It creates the direction that everything else depends on.</p>
+        </div>
+        <div class="philosophy-item">
+          <div class="philosophy-number">02</div>
+          <h3>Structure follows strategy. But only if you build it that way.</h3>
+          <p>A strong strategy implemented through the wrong structure will always underperform. Organizations need to be designed to perform — with clear accountability, the right governance, and processes that accelerate rather than slow things down. We don't redesign for the sake of redesign. We align structure to strategy so that execution becomes natural, not forced.</p>
+        </div>
+        <div class="philosophy-item">
+          <div class="philosophy-number">03</div>
+          <h3>People move when they believe</h3>
+          <p>Strategy without culture is just a plan. Culture is what makes it real. People execute with conviction when they understand the direction, feel ownership over their role in it, and are challenged to go further than they thought possible. This is not about inspiration as an end in itself. It is about building the internal energy that makes results last long after the assignment ends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section id="work">
+    <div class="section-inner">
+      <div class="section-label">How we work</div>
+      <p class="work-intro">The philosophy above is not a framework. It is how we work. Every engagement, every team, every situation.</p>
+      <div class="work-grid">
+        <div class="work-item">
+          <span class="work-tag">01</span>
+          <h3>Execute</h3>
+          <p>You need commercial leadership. Now. Someone who takes the wheel, sets the direction and gets the organization moving without a long onboarding curve or a slow start. We step in at executive level, take full accountability, and deliver results that last beyond the assignment.</p>
+        </div>
+        <div class="work-item">
+          <span class="work-tag">02</span>
+          <h3>Transform</h3>
+          <p>The commercial engine needs rebuilding. Strategy, structure, team: one or all three need fundamental change. We bring a senior team that covers the full transformation: commercial, financial and operational. Not a project plan. A new reality.</p>
+        </div>
+        <div class="work-item">
+          <span class="work-tag">03</span>
+          <h3>Partner</h3>
+          <p>You are looking for more than an executive. You want someone with skin in the game. Someone who thinks like an owner because they are one. We invest alongside management and shareholders, and take an active role in building commercial value. For situations where alignment of interest matters as much as expertise.</p>
+        </div>
+      </div>
+      <div class="work-tagline">We think like owners. Because we are.</div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="section-inner">
+      <div class="section-label">The team</div>
+      <div class="team-layout">
+        <div class="team-left">
+          <h2>Built for the situation. Not for the org chart.</h2>
+          <p>JWB Studio is built around a core of senior executives who have led commercial organizations, driven transformations and delivered results in complex environments. We scale the team to the situation, bringing in the exact expertise the assignment requires.</p>
+          <p>Depending on the engagement, we draw on a network of proven professionals across commercial and general management, financial leadership, project management, organizational development, coaching and entrepreneurship. No fixed overhead. No junior consultants learning on your time. Experienced executives who have sat in the chair themselves and know what it takes to perform at that level.</p>
+        </div>
+        <div class="team-right">
+          <h3>Jan Willem Bout</h3>
+          <div class="team-title">Founder & Lead Executive</div>
+          <p>Jan Willem Bout leads every engagement personally. Over the past 20 years he has driven revenue growth, margin improvement and organizational transformation in businesses with revenues up to €250 million. He has built and led commercial teams of up to 180 people and delivered measurable results in corporates, scale-ups and private equity-backed ventures.</p>
+          <div class="team-skin">
+            <p>Jan Willem has built and invested in his own ventures alongside his executive career. He knows what it means to have skin in the game and brings that ownership mentality to every engagement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-label">Let's talk</div>
+      <div class="contact-layout">
+        <div class="contact-left">
+          <h2>If you recognise the situation, reach out directly.</h2>
+          <p>No intake forms. No junior consultants. A direct conversation about what your organization needs and whether we are the right fit.</p>
+        </div>
+        <div class="contact-right">
+          <div class="contact-name">Jan Willem Bout</div>
+          <div class="contact-company">JWB Studio</div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">E</span>
+            <a href="mailto:JW.Bout@gmail.com">JW.Bout@gmail.com</a>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">T</span>
+            <a href="tel:+31649111124">+31 6 49111124</a>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Li</span>
+            <a href="https://linkedin.com/in/janwillembout" target="_blank">linkedin.com/in/janwillembout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>JWB Studio</span>
+    <span>Commercial Leadership & Transformation</span>
+  </footer>
+
+</body>
+</html>
